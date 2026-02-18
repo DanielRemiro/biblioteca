@@ -1,1 +1,1 @@
-from . import mymodule
+from . import autor,libro,prestamo
