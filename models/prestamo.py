@@ -10,6 +10,7 @@ class Prestamo(models.Model):
     fecha_prestamo = fields.Date(string='Fecha de Préstamo', required=True)
     fecha_devolucion = fields.Date(string='Fecha de Devolución')
     dias_prestamo = fields.Integer(string='Días de Préstamo', compute='_compute_dias_prestamo', store=True)
+    devuelto = fields.Boolean(string='Devuelto', store=True,default=False)
 
     @api.constrains('fecha_devolucion')
     def _check_fecha_devolucion(self):
@@ -24,3 +25,5 @@ class Prestamo(models.Model):
                 record.dias_prestamo = (record.fecha_devolucion - record.fecha_prestamo).days
             else:
                 record.dias_prestamo = 0
+
+ 

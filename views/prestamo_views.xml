@@ -12,6 +12,7 @@
                         <field name="fecha_prestamo"/>
                         <field name="fecha_devolucion"/>
                         <field name="dias_prestamo" readonly="1"/>
+                        <field name="devuelto" widget="boolean"/>
                     </group>
                 </sheet>
             </form>
@@ -28,6 +29,7 @@
                 <field name="fecha_prestamo"/>
                 <field name="fecha_devolucion"/>
                 <field name="dias_prestamo"/>
+                <field name="devuelto" widget="boolean"/>
             </list>
         </field>
     </record>
