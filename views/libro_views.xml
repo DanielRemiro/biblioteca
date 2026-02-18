@@ -30,10 +30,26 @@
         </field>
     </record>
 
+    <record id="view_libro_search" model="ir.ui.view">
+        <field name="name">biblioteca.libro.search</field>
+        <field name="model">biblioteca.libro</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="titulo"/>
+                <field name="isbn"/>
+                <field name="fecha_publicacion"/>
+                <field name="autor_id"/>
+                <filter string="Agrupar por autor" name="group_by_autor" context="{'group_by': 'autor_id'}"/>
+                <filter string="Agrupar por isbn" name="group_by_isbn" context="{'group_by': 'isbn'}"/>
+                
+            </search>
+        </field>
+    </record>
+
     <record id="action_libros" model="ir.actions.act_window">
         <field name="name">Libros</field>
         <field name="res_model">biblioteca.libro</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,form,search</field>
     </record>
 
     <menuitem id="menu_biblioteca" name="Biblioteca"/>
