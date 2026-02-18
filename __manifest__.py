@@ -15,7 +15,7 @@
     'version': '0.1',
 
     'data': [
-        'views/biblioteca_views.xml',
+        'views/libro_views.xml',
         'views/autor_views.xml',
         'views/prestamo_views.xml',
     ]

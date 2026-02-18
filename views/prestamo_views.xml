@@ -1,0 +1,44 @@
+<odoo>
+
+    <record id="view_prestamo_form" model="ir.ui.view">
+        <field name="name">biblioteca.prestamo.form</field>
+        <field name="model">biblioteca.prestamo</field>
+        <field name="arch" type="xml">
+            <form string="Prestamo">
+                <sheet>
+                    <group>
+                        <field name="libro_id"/>
+                        <field name="nombre_del_lector"/>
+                        <field name="fecha_prestamo"/>
+                        <field name="fecha_devolucion"/>
+                        <field name="dias_prestamo" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_prestamo_list" model="ir.ui.view">
+        <field name="name">biblioteca.prestamo.list</field>
+        <field name="model">biblioteca.prestamo</field>
+        <field name="arch" type="xml">
+            <list string="Prestamos">
+                <field name="libro_id"/>
+                <field name="nombre_del_lector"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_devolucion"/>
+                <field name="dias_prestamo"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_prestamos" model="ir.actions.act_window">
+        <field name="name">Prestamos</field>
+        <field name="res_model">biblioteca.prestamo</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_biblioteca" name="Biblioteca"/>
+    <menuitem id="menu_prestamos" name="Prestamos" parent="menu_biblioteca" action="action_prestamos"/>
+
+</odoo>
